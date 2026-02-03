@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SizeChecker Pro</title>
+    <!-- Use standard fonts (Inter similar) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+    <!-- Fireworks & Blossoms Canvas -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <div class="split-layout">
+        <!-- LEFT: Festive Zone -->
+        <section class="festive-zone">
+            <div class="greeting-content">
+                <div class="year-badge">2026</div>
+                <h1 class="tet-title">CUNG CHÚC<br>TÂN XUÂN</h1>
+                <div class="couplet">
+                    <p>Thiên tăng tuế nguyệt, nhân tăng thọ</p>
+                    <p>Xuân mãn càn khôn, phúc mãn đường</p>
+                </div>
+                <div class="mascot">🐎</div>
+                <div class="wish">Chúc bạn một năm Bính Ngọ<br>Mã Đáo Thành Công!</div>
+            </div>
+
+        </section>
+
+        <!-- RIGHT: Work Zone -->
+        <section class="work-zone">
+            <!-- Professional Header -->
+            <header class="app-header">
+                <div class="brand">
+                    <span class="brand-icon">🌸</span>
+                    Tra Cứu Kích Thước
+                </div>
+                <div class="user-profile">
+                    <button class="btn btn-icon" onclick="toggleGreeting()" title="Bật/Tắt Chúc Mừng"
+                        style="border-color: #fbbf24; color: #fbbf24;">🧧</button>
+                    <span class="status-badge"
+                        style="background: rgba(251, 191, 36, 0.2); color: #fbbf24; border-color: #fbbf24;">🧧 Vạn Sự
+                        Như Ý</span>
+                </div>
+            </header>
+
+            <main class="main-content vertical-layout">
+                <!-- Control Panel (Formerly Sidebar, now stackable) -->
+                <div class="control-panel">
+                    <!-- Input Section -->
+                    <div class="panel-row">
+                        <div class="input-group" style="flex: 2;">
+                            <label>Nhập Tên / Mã Sản Phẩm</label>
+                            <div class="input-wrapper">
+                                <textarea id="product-input" class="form-control" rows="1"
+                                    placeholder="Nhập tên sản phẩm..." autofocus></textarea>
+                            </div>
+                        </div>
+                        <div class="btn-group" style="align-items: flex-end;">
+                            <button class="btn btn-icon" onclick="pasteInput()" title="Dán">📋</button>
+                            <button class="btn btn-icon"
+                                onclick="document.getElementById('product-input').value=''; runScanner();"
+                                title="Xóa">✖</button>
+                        </div>
+                    </div>
+
+                    <!-- Filters Row -->
+                    <div class="panel-row">
+                        <div class="input-group">
+                            <label>Size</label>
+                            <select id="size-filter" class="form-control">
+                                <option value="">Tất cả</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Vị trí</label>
+                            <select id="pos-filter" class="form-control">
+                                <option value="">Tất cả</option>
+                            </select>
+                        </div>
+                        <div class="btn-group" style="margin-left: auto; align-items: flex-end;">
+                            <button class="btn btn-secondary" onclick="showMasterDatabase()">Gốc</button>
+                            <button class="btn btn-secondary" onclick="showSummaryTable()">Tổng</button>
+                        </div>
+                    </div>
+
+                    <!-- Tools Row (Compact) -->
+                    <div class="tools-row" style="padding-top: 1rem; display: flex; gap: 0.5rem; align-items: center;">
+                        <button class="btn btn-icon" onclick="transformText('uppercase')">AA</button>
+                        <button class="btn btn-icon" onclick="transformText('capitalize')">Aa</button>
+                        <button class="btn btn-icon" onclick="adjustSize(-2)">-</button>
+                        <button class="btn btn-icon" onclick="adjustSize(2)">+</button>
+                        <div id="editable-content" class="console-box" contenteditable="true"
+                            style="flex:1; min-height: 38px; height: 38px; margin:0;"></div>
+                        <button class="btn btn-primary" onclick="copyText()">Sao Chép</button>
+                    </div>
+
+                    <!-- Notifications -->
+                    <div id="app-notification" class="notification-box" style="margin-top: 1rem;">
+                        <strong>Thông Báo:</strong> <span id="notif-content"></span>
+                    </div>
+                </div>
+
+                <!-- Main Workspace -->
+                <section class="workspace" id="display-panel">
+                    <div id="scanner-status" class="empty-state">
+                        <div class="empty-state-icon">🔍</div>
+                        <h3>Sẵn Sàng Tra Cứu</h3>
+                        <p>Nhập dữ liệu để xem thông số.</p>
+                    </div>
+                    <div id="results-container">
+                        <!-- Cards injected here -->
+                    </div>
+                </section>
+            </main>
+        </section>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
